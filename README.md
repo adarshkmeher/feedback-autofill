@@ -1,83 +1,55 @@
-# IIT KGP ERP Feedback Autofill
+# ERP Feedback Assistant
 
-A Chrome extension that fills the subject feedback form on the IIT Kharagpur ERP
-(Academic > Feedback > Feedback Form) with answers you save once. One click on
-**Autofill** opens the next form that is not submitted and fills every question.
-You still type the security code and press **Submit** yourself. The extension
-never types the code and never submits. After your Submit succeeds it opens and
-fills the next open form on its own, so each form needs only its code.
+**Choose a rating. Review your draft.** This independent Chrome extension helps IIT Kharagpur students prepare course feedback on the current ERP form.
 
-## Install
+**[Add to Chrome](https://chromewebstore.google.com/detail/iit-kgp-erp-feedback-auto/ggfckcenlodlehabafkodmgaalnlkhnb)** installs the published **IIT KGP ERP Feedback Autofill v2.0.0**. It uses saved answers. Open its toolbar settings to review and save them before use.
 
-1. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**
-   and pick this folder.
-2. Click the extension's toolbar icon, check the ratings and comments, then press
-   **Save**. Autofill does nothing until you have saved once, so it only ever types
-   answers you have approved.
+The **v3.0.0 preview** in this repository introduces the editable, on-device workflow shown below. Use its ZIP or the online demo to try it before publication.
 
-After you change any file here, press the reload button on the extension's card
-in `chrome://extensions`, then hard-reload the ERP tab (`Ctrl+Shift+R`). Chrome
-keeps running the old content script until both happen.
+[Website](https://feedback.tryclarity.in/) · [Download the release ZIP](https://feedback.tryclarity.in/#install) · [Demo](https://feedback.tryclarity.in/demo/) · [Privacy](PRIVACY.md)
 
-## Use
+![Review of a sample Algorithms feedback form in Chrome](store/out/screenshot-2-review.png)
 
-1. Open ERP > Academic > Feedback > Feedback Form.
-2. Press **Autofill** in the panel. It skips every subject and teacher that is
-   already submitted, opens the first open one and fills it. The status line says
-   what it filled and whether every answer passes the form's checks.
-3. Check the answers, type the security code and press **Submit**.
-4. When the ERP confirms the submission, the next open form opens and fills by
-   itself and the cursor is in its security code box. Repeat step 3 until the
-   status says every form is submitted. If anything goes wrong (ERP error, form
-   that did not load, unknown Submit result) it stops and says why; press
-   **Autofill** to continue.
+## Install the v3 preview on desktop Chrome
 
-Autofill fills only blank questions. Answers you picked or typed stay as they are.
-If you tick **Also fill each form as soon as it opens** on the settings page, a
-form you open by hand is filled without pressing the button.
+1. Download the versioned ZIP from the [website](https://feedback.tryclarity.in/#install) and extract it to a folder you can keep. The manifest must be at the top level.
+2. Open `chrome://extensions`, disable the previous autofill extension if installed and turn on **Developer mode**. Choose **Load unpacked** and select the extracted folder.
+3. Reload existing ERP tabs. In IIT KGP ERP open **Academic › Feedback › Feedback Form**. Choose the subject and teacher. No setup or saved answers are needed.
 
-## How the form behaves
+After replacing extension files, reload the extension in `chrome://extensions` and reload the ERP tab. The previous store release uses saved answers and can fill automatically. Do not run both versions together.
 
-These facts come from inspecting the live form in November 2026.
+## Review and apply
 
-- The form lives in an iframe (`myframe`) at
-  `/Academic/studentFeedbackResponseView.htm`, so the content script runs with
-  `all_frames`.
-- Every subject and teacher pair is a separate form with its own security code and
-  Submit. Picking a subject or a teacher sends an AJAX request and replaces the
-  whole question block, which wipes anything already filled. While a request runs
-  the page shows a full-screen `#overlay`; the extension waits for it to go.
-- The extension keeps a draft of every answer for the current tab in
-  `sessionStorage`, so answers come back after the page re-renders a form. It also
-  remembers which forms are submitted, so later clicks skip them without asking the
-  ERP again. Closing the tab clears both.
-- There are two templates. Theory subjects (`sub_type` `T`) have 15 questions; lab
-  subjects (`L`) have 14. Field names mean different things in each: `question_13`
-  is "your effort" on a theory form and "teaching assistants" on a lab form. So the
-  extension classifies every radio group by its option labels (Excellent...Poor,
-  Too Fast...Too Slow, Very Heavy...Very Light) and every textarea by its
-  placeholder (Strength, Weakness, Suggestions) and question, never by field name
-  or value. A question it does not recognise is left blank and named in the status.
-- Submitted forms hide the security code block and show "Feedback for subject has
-  been submitted. No further changes are allowed." The extension leaves those alone.
-- Strength and weakness answers need 10 to 50 words; suggestions need at least 10
-  words. The page also rejects two whitespace characters in a row (`/\s{2,}/`), so a
-  line break or a double space fails. The settings page collapses whitespace on save
-  and refuses text that breaks the limits.
-- Submit posts the answers **before** the page asks "Do you want to save the
-  details?". Pressing Cancel there still saves, but leaves Submit on screen. When a
-  submission ends with no visible result, the extension locks Submit for that form
-  until you pick the teacher again, which reloads its true state from the ERP. An
-  ERP error message (for example a wrong security code) unlocks it at once.
+1. Choose **Positive**, **Neutral** or **Negative** on the form or from the toolbar. The preview reads the questions on the open form. Nothing is written yet.
+2. Review each proposed answer beside its question. Choose another option or edit a comment with your own details. Use **Tone** to change one comment. Switching back restores your edits. **Skip** leaves the field alone. **Replace** explicitly lets the extension change an existing answer.
+3. If the options or questions change, refresh and review again. Choose **Apply draft** only when the preview represents your own experience. Open **View details** for individual results.
+4. Check the ERP form and finish any unanswered questions. Enter the security code and submit yourself. Choose the next subject or teacher manually.
 
-## Test
+The assistant never reads or types the security code, submits, intercepts Submit, opens another feedback form or restores answers on page load. Discarding a draft leaves the ERP fields alone. Reloading or switching courses can clear unapplied edits.
 
-```sh
-node --test core.test.mjs
-```
+## Supported portal and behavior
 
-The tests cover the label-based classification, the word and whitespace rules and
-the default answers in `core.js`. The DOM code in `content.js` was tested by
-injecting it into the live form: filling theory and lab forms, skipping a submitted
-form, restoring a draft after a re-render, keeping a typed security code, and the
-Submit lock (with the page's `saveFormDetails` stubbed so nothing was sent).
+- The Manifest V3 content script matches only `https://erp.iitkgp.ac.in/Academic/studentFeedbackResponseView.htm` and that URL with a query string. Matching frames are enabled because the ERP menu uses `myframe`. The toolbar needs no tab URL or history permission.
+- The adapter reads native `question_*` controls in the table inside `#questionContainer`. A field name can mean different things on theory and laboratory forms. For example, question 13 can ask about effort or teaching assistants. Mapping uses prompts and option labels, never option order or numeric values alone.
+- Quality, satisfaction, clearly evaluative agreement, and explicitly anchored numbered scales work in radio groups and single-select dropdowns. On the ERP **Excellent / Very good / Good / Fair / Poor** scale, the three defaults are **Excellent**, **Good** (the middle choice) and **Poor**. The preview explains the midpoint. Unclear scales, pace, effort and workload require a personal choice. Unsupported or unavailable controls remain for manual review.
+- On-device templates cover teacher, course and lab strengths, weaknesses and suggestions. Unknown prompts receive no generated text. Check the draft for accuracy. Strength and weakness answers need 10–50 words, suggestions at least 10. The extension limits comments to 500 characters, honors tighter declared limits and collapses extra whitespace.
+- Existing answers are protected by default. The extension compares the current table, form context, questions, constraints, options and answers before applying and after individual writes. It stops on a mismatch and requires a new review. A loading overlay, submitted form or stale teacher table prevents filling. Native input and change events run the page’s own validation. The ERP remains responsible for final acceptance.
+- No extension server, model requests, remote code, storage permission or persistent drafts. The preview is rendered in the ERP page. See [privacy details](PRIVACY.md) for the scope of page access and earlier versions.
+
+## Try the demo
+
+The [online demo](https://feedback.tryclarity.in/demo/) runs the same renderer, adapter and logic as the extension on fictional sample forms. It needs no account, and the extension itself has no access to it.
+
+| Page | Purpose |
+| --- | --- |
+| [Landing page](https://feedback.tryclarity.in/) | Rate, edit and fill the miniature demo. |
+| [Mixed form](https://feedback.tryclarity.in/demo/) | Try the actual panel on a radio group, dropdown and comment. |
+| [Manual review](https://feedback.tryclarity.in/demo/?form=review) | Test preservation, pace, ambiguity and unsupported controls. |
+| [Theory](https://feedback.tryclarity.in/demo/?form=theory) and [lab](https://feedback.tryclarity.in/demo/?form=lab) | Explore the longer sample forms and paired comments. |
+| [Privacy](https://feedback.tryclarity.in/privacy/) | Read the policy for version 3. |
+
+## Build from source
+
+The extension's runtime files sit at the top of this repository. With Python 3, `sh store/build-zip.sh` packs exactly those files, from an explicit allowlist, into `store/out/erp-feedback-assistant-<version>.zip` and writes its SHA-256 next to it. Extract that ZIP and load it as described above. With Node 22.14 or later, `node --test core.test.mjs` checks the rating and drafting logic.
+
+`site/` holds the source of the website. Live portal markup and server-side acceptance still need an authorised check before each release. No script in this repository publishes anything.
