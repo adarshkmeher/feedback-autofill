@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ERP Feedback Assistant</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { width:350px; padding:20px; margin:0; font:14px/1.5 system-ui,sans-serif; color:#182a23; }
+    h1 { display:flex; align-items:center; gap:9px; font-size:18px; letter-spacing:-.6px; margin:0 0 18px; }
+    p { color:#4d6057; margin:8px 0 16px; }
+    .ratings { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    button { background:white; border:1px solid #cfddd5; padding:12px 4px; border-radius:10px; color:inherit;
+      font:inherit; font-weight:600; display:grid; gap:5px; justify-items:center; cursor:pointer; }
+    button:hover { background:#eff8f1; border-color:#13734e; }
+    small { display:flex; gap:6px; align-items:center; border-top:1px solid #dfe9e0; color:#345044; padding-top:14px; margin-top:18px; font-size:12px; }
+    [hidden] { display:none; }
+  </style>
+</head>
+<body>
+  <h1>ERP Feedback Assistant</h1>
+  <main>
+    <strong id="state">Looking for a feedback form…</strong>
+    <p id="help"></p>
+  </main>
+  <small>Drafted on your device. You submit in the ERP.</small>
+  <script src="core.js"></script>
+  <script src="rating.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
