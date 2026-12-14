@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy — ERP Feedback Assistant</title>
+  <meta name="description" content="How the IIT KGP ERP Feedback Assistant handles your feedback, ratings and drafts.">
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="/"><img src="/logo.svg" alt="" width="36" height="36">ERP Feedback Assistant</a>
+      <a class="inline" href="/">Home</a>
+    </div>
+  </header>
+  <main class="policy wrap">
+    <h1>Privacy policy</h1>
+    <p class="date">Store v2.0.0 and preview v3.0.0 · Updated 14 December 2026</p>
+    <p>ERP Feedback Assistant is an independent Chrome extension for IIT Kharagpur students. It is unaffiliated with the institute.</p>
+    <h2>Chrome Web Store version 2.0.0</h2>
+    <p><a href="https://chromewebstore.google.com/detail/iit-kgp-erp-feedback-auto/ggfckcenlodlehabafkodmgaalnlkhnb" rel="noreferrer">IIT KGP ERP Feedback Autofill</a> saves your ratings, comments and settings in Chrome sync storage. Chrome may sync them across your signed-in devices. It uses the ERP page’s session storage for answers, teacher lists and form status in the tab. Closing the tab ends that session.</p>
+    <p>The store version fills from saved answers and can open the next form automatically. You type the security code and submit. The developer does not receive your feedback.</p>
+    <h2>What the version 3 preview reads</h2>
+    <p>It runs on the IIT KGP feedback page at <code>https://erp.iitkgp.ac.in/Academic/studentFeedbackResponseView.htm</code>, including that page inside the ERP menu. It reads feedback questions, choices, existing answers and field limits. It compares the current academic session, semester, subject and teacher fields in memory to detect form changes.</p>
+    <p>It checks whether the security code section is visible to detect submitted forms. It does not read or enter the code, access your credentials or use a student identifier to draft answers.</p>
+    <h2>Where your draft goes</h2>
+    <p>Version 3 drafts answers from templates in your browser. It makes no network requests, loads no remote code and sends no prompts to a model. It has no analytics or advertising. The developer does not collect, sell or share your answers.</p>
+    <p>The review panel appears inside the ERP page. Like other page elements, it may be visible to scripts running on that page. Avoid including personal information. Choosing Apply draft places reviewed values in the form and triggers normal ERP input events. The portal controls how it handles those fields. You enter any required security code and decide whether to submit.</p>
+    <h2>What remains after use</h2>
+    <p>Version 3 does not save answers in extension storage, browser sync or page storage. Discard a preview or reload the form to clear the extension’s draft. Discard does not remove answers already placed on the ERP page.</p>
+    <p>Version 3 does not read or erase version 2 data. Close old ERP tabs and remove the older extension in <code>chrome://extensions</code> if you no longer use it.</p>
+    <h2>This site and its demo</h2>
+    <p>The sample forms use fictional data. Demo edits stay in the current page. The site does not submit them, use analytics or load third-party fonts. A hosting provider may receive ordinary page and download requests. External links open sites with their own policies.</p>
+    <h2>Contact</h2>
+    <p><a href="https://github.com/adarshkmeher/feedback-autofill/issues">Open a GitHub issue</a> with questions. Leave out names, roll numbers, credentials, screenshots containing personal information and actual feedback.</p>
+    <p><a href="/">Back to ERP Feedback Assistant</a></p>
+  </main>
+</body>
+</html>
