@@ -1,1 +1,25 @@
 store/out/feedback-autofill.zip
+store/privacy-site/.vercel
+
+node_modules/
+dist/
+
+.local-backups/
+
+# Unpacked copies of a release ZIP, e.g. for Load unpacked
+store/out/*/
+
+# Kept local, not published: store dashboard notes, release builds,
+# promo tiles and the development tooling (tests, fixtures, build scripts)
+store/LISTING.md
+store/CHECKLIST.md
+store/LAUNCH.md
+store/out/*.zip
+store/out/*.sha256
+store/out/promo-*.png
+store/src/
+tools/
+test/
+fixtures/
+package.json
+package-lock.json
