@@ -2,21 +2,24 @@
 
 **Choose a rating. Review your draft.** This independent Chrome extension helps IIT Kharagpur students prepare course feedback on the current ERP form.
 
-**[Add to Chrome](https://chromewebstore.google.com/detail/iit-kgp-erp-feedback-auto/ggfckcenlodlehabafkodmgaalnlkhnb)** installs the published **IIT KGP ERP Feedback Autofill v2.0.0**. It uses saved answers. Open its toolbar settings to review and save them before use.
-
-The **v3.0.0 preview** in this repository introduces the editable, on-device workflow shown below. Use its ZIP or the online demo to try it before publication.
+**[Add to Chrome](https://chromewebstore.google.com/detail/erp-feedback-assistant/ggfckcenlodlehabafkodmgaalnlkhnb)** installs the published **ERP Feedback Assistant v3.0.0**. The extension prepares editable drafts on your device. You review and apply the answers, then submit the form yourself.
 
 [Website](https://feedback.tryclarity.in/) · [Download the release ZIP](https://feedback.tryclarity.in/#install) · [Demo](https://feedback.tryclarity.in/demo/) · [Privacy](PRIVACY.md)
 
 ![Review of a sample Algorithms feedback form in Chrome](store/out/screenshot-2-review.png)
 
-## Install the v3 preview on desktop Chrome
+## Install on desktop Chrome
 
-1. Download the versioned ZIP from the [website](https://feedback.tryclarity.in/#install) and extract it to a folder you can keep. The manifest must be at the top level.
-2. Open `chrome://extensions`, disable the previous autofill extension if installed and turn on **Developer mode**. Choose **Load unpacked** and select the extracted folder.
-3. Reload existing ERP tabs. In IIT KGP ERP open **Academic › Feedback › Feedback Form**. Choose the subject and teacher. No setup or saved answers are needed.
+1. Open the [Chrome Web Store listing](https://chromewebstore.google.com/detail/erp-feedback-assistant/ggfckcenlodlehabafkodmgaalnlkhnb) and choose **Add to Chrome**.
+2. Open or reload IIT Kharagpur ERP. Go to **Academic › Feedback › Feedback Form**, then choose the subject and teacher. No saved answers are needed.
 
-After replacing extension files, reload the extension in `chrome://extensions` and reload the ERP tab. The previous store release uses saved answers and can fill automatically. Do not run both versions together.
+If you previously loaded an unpacked copy, disable it in `chrome://extensions` before using the Store version. Keep only one copy enabled.
+
+### Install from a ZIP for local testing
+
+1. Download and extract the versioned ZIP from the [website](https://feedback.tryclarity.in/#install). The manifest must be at the top level of the extracted folder.
+2. In `chrome://extensions`, disable any other copy, turn on **Developer mode**, and choose **Load unpacked**. Select the extracted folder.
+3. Reload the ERP tab. After replacing files in the unpacked copy, also reload the extension in `chrome://extensions`.
 
 ## Review and apply
 
